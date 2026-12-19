@@ -4,3 +4,6 @@ line-length = 120
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S"]
 ignore = ["S101", "S105", "S106", "B008"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
