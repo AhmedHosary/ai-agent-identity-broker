@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest==9.2.0 ruff==0.17.8 bandit==1.9.4 pip-audit==2.10.1
+      - run: ruff check .
+      # B105 flags OAuth URN constants such as the token-exchange grant type as passwords
+      - run: bandit -q -r broker tools agent -s B105
+      - run: pip-audit -r requirements.txt
+      - run: pytest -q
+      - name: Attack scenarios
+        run: python demo.py | tee -a "$GITHUB_STEP_SUMMARY"

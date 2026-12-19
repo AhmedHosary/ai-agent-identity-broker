@@ -1,0 +1,26 @@
+# Who may act, for whom, with which tools. The broker grants the intersection
+# of what the agent is registered for, what the user may do, and what the task asks.
+
+tools:
+  tickets.read:      {risk: low,    audience: tool-server}
+  calendar.read:     {risk: low,    audience: tool-server}
+  email.send:        {risk: medium, audience: tool-server}
+  repo.delete:       {risk: high,   audience: tool-server}
+  db.rotate_password: {risk: high,  audience: tool-server}
+
+agents:
+  support-assistant:
+    owner: platform-team
+    allowed_scopes: [tickets.read, calendar.read, email.send]
+  ops-agent:
+    owner: sre-team
+    allowed_scopes: [tickets.read, db.rotate_password, repo.delete]
+
+users:
+  alice: {scopes: [tickets.read, calendar.read, email.send]}
+  bob:   {scopes: [tickets.read, db.rotate_password, repo.delete]}
+  carol: {scopes: [tickets.read]}
+
+token:
+  ttl_seconds: 300
+  high_risk_ttl_seconds: 60
